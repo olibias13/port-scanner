@@ -1,4 +1,6 @@
 import socket 
+import argparse
+
 
 def check_port(host, port):
     try:
@@ -21,5 +23,11 @@ def scan_port(host, start, end):
             found.append(port)
     return found
 
-print(scan_port("localhost", 7995, 8005))
+parser = argparse.ArgumentParser(description="Scanning Host in Port Range")
+parser.add_argument("host", help="Type Hostname or IP address")
+parser.add_argument("--start", type=int, default=1, help="Give Start Port")
+parser.add_argument("--ende", type=int, default=100, help="Give Endport")
+args= parser.parse_args()
+
+print(scan_port(args.host, args.start, args.ende))
     
