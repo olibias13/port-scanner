@@ -21,10 +21,12 @@ python port_check.py 127.0.0.1 --start 100 --end 150
 Example output:
 
 ```text
-[135]
+137 - no permission
+Port 135 is open
 ```
 
-The output is a list of all open ports. An empty list `[]` means no open port was found.
+Each open port is printed on its own line. Ports marked "no permission" were blocked by the operating system. If nothing is open, you will see `No open port was found`.
+
 
 | Option    | Meaning                | Default  |
 | --------- | ---------------------- | -------- |

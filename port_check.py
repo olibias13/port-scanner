@@ -24,6 +24,8 @@ def scan_port(host, start, end):
         status = check_port(host, port)
         if status == "found":
             found.append(port)
+        if status == "no permission":
+            print(f"{port} - no permission")
     return found
 
 parser = argparse.ArgumentParser(description="Scanning Host in Port Range")
@@ -32,5 +34,11 @@ parser.add_argument("--start", type=int, default=1, help="Give Start Port")
 parser.add_argument("--end", type=int, default=100, help="Give Endport")
 args= parser.parse_args()
 
-print(scan_port(args.host, args.start, args.end))
+open_ports = scan_port(args.host, args.start, args.end)
+
+for ports in open_ports:
+    print(f"Port {ports} is open")
+
+if not open_ports:
+    print("No open port was found")
     
