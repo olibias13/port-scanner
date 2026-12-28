@@ -40,3 +40,4 @@ Run `python port_check.py --help` to see all options.
 
 - How to build a command-line tool with `argparse`.
 - How to use exceptions to tell port states apart: if the connection is refused, the port is reported as "closed". If the server blocks the request or never answers, it is reported as "no reply".
+- If the operating system itself blocks the attempt, it is reported as "no permission".

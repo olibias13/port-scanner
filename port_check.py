@@ -13,6 +13,9 @@ def check_port(host, port):
     except TimeoutError:
         # in case the server blocks quietly or doesn't respond
         return "no reply"
+    except PermissionError:
+        # in case permission gets denied
+        return "no permission"
 
 
 def scan_port(host, start, end):
@@ -29,5 +32,5 @@ parser.add_argument("--start", type=int, default=1, help="Give Start Port")
 parser.add_argument("--end", type=int, default=100, help="Give Endport")
 args= parser.parse_args()
 
-print(scan_port(args.host, args.start, args.ende))
+print(scan_port(args.host, args.start, args.end))
     
